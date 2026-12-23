@@ -24,6 +24,22 @@ Most AI agents spin up a **500 MB headless Chromium** just to search GitHub, rea
 * **Built-in MCP server (`nano-chrome mcp`)** — plug directly into Claude Desktop, Cursor, Antigravity, Windsurf, or Codex in 5 lines of JSON.
 * **Dual-mode transport** — works standalone over pure-Rust `rustls` HTTPS on macOS/Linux/Windows, or inside a **Pataka Linux microVM** (`HTTP_PROXY` L7 Shadow-Internet mode with ~9 MB RAM, 0% idle CPU, and causal network receipts).
 * **Safe by default** — strict scheme allow-list blocks `javascript:`, `file://`, and `data:` navigation attacks.
+* **Replaces Docker for AI code isolation** — paired with [Pataka](https://github.com/2090-labs/pataka), run all builds and test suites (`pytest`, `cargo test`, `npm test`) inside instant CoW Linux microVMs with undo (`world_rewind`) and parallel fix racing (`world_fork` / `world_race`).
+
+---
+
+## One-Click Setup (Paste into Your Coding Agent)
+
+Want Claude Code, Cursor, Antigravity, Windsurf, or Codex to **install Pataka, build `nano-chrome`, switch your default browser, replace Docker test containers, and keep the warm ~9 MB world running** automatically?
+
+👉 **Copy and paste the prompt from [`docs/ONE_CLICK_PROMPT.md`](docs/ONE_CLICK_PROMPT.md)** directly into your agent.
+
+### Documentation
+* **[Product Overview & Benchmarks](docs/PRODUCT.md)** — architecture, speed/RAM/cost numbers, and when to escalate to a JS browser.
+* **[Agent Setup Guide](docs/SETUP_AGENTS.md)** — configs for Claude Code, Claude Desktop, Cursor, Antigravity, Windsurf, and Codex.
+* **[Replacing Docker with Pataka](docs/PATAKA_SANDBOX.md)** — running all tests & untrusted code in instant CoW Linux microVMs.
+* **[One-Click Copy-Paste Setup Prompt](docs/ONE_CLICK_PROMPT.md)** — fully automated setup prompt for any coding agent.
+* **[Product Hunt Launch Kit](LAUNCH_PH.md)** — tagline, description, maker comment, gallery plan, and pricing model.
 
 ---
 
