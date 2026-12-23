@@ -1,0 +1,21 @@
+[package]
+name = "nano-chrome"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "A tiny, blazing-fast Rust browser & MCP server for AI agents — works standalone or inside Pataka Linux microVMs."
+repository = "https://github.com/Abhishekxdg/nano-chrome"
+readme = "README.md"
+keywords = ["ai", "agent", "browser", "mcp", "rust"]
+categories = ["command-line-utilities", "web-programming::http-client"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = { version = "3", default-features = false, features = ["rustls"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
