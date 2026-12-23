@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="Apache-2.0"></a>
   <img src="https://img.shields.io/badge/built%20with-Rust-orange.svg" alt="Rust">
   <img src="https://img.shields.io/badge/MCP-stdio%20JSON--RPC%202.0-brightgreen.svg" alt="MCP">
   <img src="https://img.shields.io/badge/sandbox-Pataka%20MicroVM-purple.svg" alt="Pataka">
@@ -137,4 +137,4 @@ When `HTTP_PROXY` is set (such as Pataka's Shadow-Internet L7 proxy at `http://1
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Core URL/scheme-gate logic adapted from [RustChrome](https://github.com/RustChrome/RustChrome) (MIT).
+Apache-2.0 — see [LICENSE](LICENSE) and [NOTICE](NOTICE). Core URL/scheme-gate logic adapted from [RustChrome](https://github.com/RustChrome/RustChrome) (MIT).

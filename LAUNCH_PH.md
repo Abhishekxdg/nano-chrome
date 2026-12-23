@@ -28,9 +28,9 @@
 2. **Terminal GIF / Screenshot:** Running `nano-chrome bench` + `nano-chrome open servo.org --links` showing `23.8 KB -> 3.0 KB (7.7× smaller)`.
 3. **5-Line MCP Setup:** Claude / Cursor / Antigravity `mcp_config.json` snippet.
 4. **Architecture Diagram:** `Agent -> MCP -> nano-chrome -> [Fast Path: 9 MB Pataka/Rust] + [Fallback: JS WebView]`.
-5. **Pricing / Open Core:** Free MIT CLI/MCP forever + Hosted Cloud API (`us-east-1`, 30–120 ms fetches, \$0.001/1k pages).
+5. **Pricing / Open Core:** Free Apache-2.0 CLI/MCP forever + Hosted Cloud API (`us-east-1`, 30–120 ms fetches, \$0.001/1k pages).
 
 ## 5. Monetization Model (Open-Core Tool)
-* **Free / MIT Open Source:** Local CLI + stdio MCP server + self-hosted Pataka binary.
+* **Free / Apache-2.0 Open Source:** Local CLI + stdio MCP server + self-hosted Pataka binary.
 * **Pro Cloud API (\$19/mo):** Hosted multi-region `us-east-1` microVM pool (30–120 ms fetches), proxy rotation, batch parallel search endpoint, and automatic JS-rendering escalation (`WKWebView`/Chromium) only when a page needs JS.
 * **Team / Enterprise (\$99+/mo):** Dedicated isolated microVM pools, audit logs (causal network receipts), custom domain allowlists, and SLA.

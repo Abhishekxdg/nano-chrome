@@ -2,7 +2,7 @@
 name = "nano-chrome"
 version = "0.1.0"
 edition = "2021"
-license = "MIT"
+license = "Apache-2.0"
 description = "A tiny, blazing-fast Rust browser & MCP server for AI agents — works standalone or inside Pataka Linux microVMs."
 repository = "https://github.com/Abhishekxdg/nano-chrome"
 readme = "README.md"
