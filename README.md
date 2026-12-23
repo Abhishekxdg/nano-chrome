@@ -28,17 +28,30 @@ Most AI agents spin up a **500 MB headless Chromium** just to search GitHub, rea
 
 ---
 
-## One-Click Setup (Paste into Your Coding Agent)
+## One-Click Setup — Copy & Paste Into Your Coding Agent
 
-Want Claude Code, Cursor, Antigravity, Windsurf, or Codex to **install Pataka, build `nano-chrome`, switch your default browser, replace Docker test containers, and keep the warm ~9 MB world running** automatically?
+Paste this single prompt into **Claude Code, Cursor, Antigravity, Windsurf, or Codex**. It installs **Pataka** + **`nano-chrome`**, rewires your MCP configs, switches your default browser to `nano-chrome`, replaces Docker/code-isolation containers with Pataka for all tests, keeps one warm ~9 MB world running, and verifies everything live:
 
-👉 **Copy and paste the prompt from [`docs/ONE_CLICK_PROMPT.md`](docs/ONE_CLICK_PROMPT.md)** directly into your agent.
+```text
+Reconfigure my computer and my coding agent's default settings and workflow to use `nano-chrome` + `Pataka` as my default browser tool and default code-isolation / test-execution sandbox (replacing headless Chromium/Playwright for standard browsing and replacing Docker/code-isolation containers for running builds and tests). Execute every step autonomously and verify at the end:
+
+1. Check OS & arch (`uname -s`, `uname -m`), confirm Apple Silicon macOS or x86_64 Linux with `/dev/kvm`, and ensure `git`, `cargo`, and `rustup` are installed.
+2. Install Pataka if missing (`curl -fsSL https://raw.githubusercontent.com/2090-labs/pataka/main/install.sh | sh`), verify `~/.local/bin/pataka` and `~/.local/share/pataka/snap`, and create `~/.local/share/pataka/worlds`.
+3. Clone `https://github.com/Abhishekxdg/nano-chrome` to `~/.local/src/nano-chrome`, build native release (`~/.local/bin/nano-chrome`), and also cross-compile the static Linux musl binary (`~/.local/bin/nano-chrome-linux`) using `rust-lld` (`aarch64-unknown-linux-musl` on Apple Silicon, `x86_64-unknown-linux-musl` on x86_64 Linux) for running inside Pataka.
+4. Detect my installed coding agent(s) (Claude Code, Antigravity, Cursor, Claude Desktop, Windsurf, Codex) and add both MCP servers without removing existing ones:
+   - `pataka`: command `$HOME/.local/bin/pataka`, args `["mcp", "$HOME/.local/share/pataka/snap", "--allow-net=*", "--shadow-net", "--state=$HOME/.local/share/pataka/worlds"]`
+   - `nano-chrome`: command `$HOME/.local/bin/nano-chrome`, args `["mcp"]`
+5. Override my global agent rules (`~/.gemini/GEMINI.md`, `~/.claude/CLAUDE.md`, `~/.cursor/rules/nano-chrome-pataka.mdc`, `~/.codex/AGENTS.md`) so that by default:
+   - `nano-chrome` + one persistent warm Pataka `world: "nano-chrome"` (~9 MB RAM, 0% idle CPU) is my default browser for search, GitHub/HN, docs, static pages, and downloads (escalating to a full JS browser only when client-side JS, logins, or visual UI clicks/screenshots are strictly required).
+   - Pataka microVMs replace Docker/code-isolation containers for all builds, installs, and test suites (`pytest`, `npm test`, `cargo test`, `go test`) using the Pataka-first loop: `world_exec` -> `world_fork`/`world_race` -> `world_rewind` -> `world_diff` -> `world_apply` with `--shadow-net` holding external writes in `world_outbox`.
+6. Run `~/.local/bin/nano-chrome bench`, verify `~/.local/bin/nano-chrome mcp` (`initialize` + `tools/list`), warm `world: "nano-chrome"` in Pataka (if active in this session) to test a live search, a live page open, and an isolated test run inside Pataka, and report all updated paths, warm RAM, and live timings.
+```
 
 ### Documentation
 * **[Product Overview & Benchmarks](docs/PRODUCT.md)** — architecture, speed/RAM/cost numbers, and when to escalate to a JS browser.
-* **[Agent Setup Guide](docs/SETUP_AGENTS.md)** — configs for Claude Code, Claude Desktop, Cursor, Antigravity, Windsurf, and Codex.
+* **[Agent Setup Guide](docs/SETUP_AGENTS.md)** — manual configs for Claude Code, Claude Desktop, Cursor, Antigravity, Windsurf, and Codex.
 * **[Replacing Docker with Pataka](docs/PATAKA_SANDBOX.md)** — running all tests & untrusted code in instant CoW Linux microVMs.
-* **[One-Click Copy-Paste Setup Prompt](docs/ONE_CLICK_PROMPT.md)** — fully automated setup prompt for any coding agent.
+* **[One-Click Setup Prompt (Full & Short)](docs/ONE_CLICK_PROMPT.md)** — full phased prompt + ultra-short version.
 * **[Product Hunt Launch Kit](LAUNCH_PH.md)** — tagline, description, maker comment, gallery plan, and pricing model.
 
 ---
